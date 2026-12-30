@@ -207,5 +207,5 @@ private fun VideoPlayer(url: String) {
         }
     }
     DisposableEffect(player) { onDispose { player.release() } }
-    AndroidView(factory = { ctx -> PlayerView(ctx).apply { player = this@apply.player; this.player = player } }, update = { it.player = player }, modifier = Modifier.fillMaxWidth().height(220.dp))
+    AndroidView(factory = { ctx -> PlayerView(ctx).also { it.player = player } }, update = { it.player = player }, modifier = Modifier.fillMaxWidth().height(220.dp))
 }
